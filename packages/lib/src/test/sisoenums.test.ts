@@ -239,6 +239,20 @@ describe("SisoEnums class", () => {
         );
         expect(sisoEnums.getDescriptionOf(entity, false)).toEqual("Coast Guard");
       });
+      it("for 7.3.0.37.0.0.0", () => {
+        let key = Utils.createKey(7, 3, 0, 37, 0, 0, 0);
+        const entity = SisoEnum.fromKey(key);
+        expect(sisoEnums.getDescriptionOf(entity, true)).toEqual("Automatic Identification System (AIS) / Other");
+        expect(sisoEnums.getDescriptionOf(entity, false)).toEqual("Other");
+      });
+      it("for 7.1.225.21.1.12.0", () => {
+        let key = Utils.createKey(7, 1, 225, 21, 1, 12, 0);
+        const entity = SisoEnum.fromKey(key);
+        expect(sisoEnums.getDescriptionOf(entity, true)).toEqual(
+          "Link 16 Terminal / Joint Electronics Type Designation System (JETDS) Non-specific Series / AN/USQ-140(V)2(C) MIDS LVT(2)",
+        );
+        expect(sisoEnums.getDescriptionOf(entity, false)).toEqual("AN/USQ-140(V)2(C) MIDS LVT(2)");
+      });
       it("for 2.9.225.2.75.2.1", () => {
         let key = Utils.createKey(2, 9, 225, 2, 75, 2, 1);
         const entity = SisoEnum.fromKey(key);
